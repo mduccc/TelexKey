@@ -9,9 +9,9 @@ cd "$(dirname "$0")/.."
 
 IDENTITY="$(security find-identity -v -p codesigning | awk '/Developer ID Application/ { print $2; exit }')"
 if [ -n "$IDENTITY" ]; then
-  SIGN_IDENTITY="$IDENTITY" ./scripts/build-app.sh
+  RELEASE=1 SIGN_IDENTITY="$IDENTITY" ./scripts/build-app.sh
 else
-  ./scripts/build-app.sh
+  RELEASE=1 ./scripts/build-app.sh
 fi
 
 APP=build/TelexKey.app

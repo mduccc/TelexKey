@@ -31,6 +31,16 @@ public final class AppSettings: ObservableObject {
         typing = options
     }
 
+    /// True once, for a release build that runs from an Applications folder. Later launches keep the
+    /// user's choice. A copy opened from the DMG must not count: its login item would break on eject.
+    public func shouldTurnOnOpenAtLogin(isRelease: Bool, bundlePath: String) -> Bool {
+        let folder = (bundlePath as NSString).deletingLastPathComponent
+        guard isRelease, folder == "/Applications" || folder == NSHomeDirectory() + "/Applications",
+              !defaults.bool(forKey: "openAtLoginDefaultApplied") else { return false }
+        defaults.set(true, forKey: "openAtLoginDefaultApplied")
+        return true
+    }
+
     public func isEnabled(for bundleID: String?) -> Bool {
         vietnamese && !(bundleID.map(excludedApps.contains) ?? false)
     }

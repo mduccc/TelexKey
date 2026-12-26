@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import ServiceManagement
 import SwiftUI
 import TelexKeyKit
 
@@ -24,6 +25,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.$shortcut.sink { [tap] in tap.processor.shortcut = $0 }.store(in: &subscriptions)
         settings.$vietnamese.sink { [weak self] on in self?.showState(vietnamese: on) }.store(in: &subscriptions)
         tap.processor.session.prewarm()
+
+        // scripts/build-dmg.sh sets this key; development builds stay off.
+        let isRelease = Bundle.main.object(forInfoDictionaryKey: "TelexKeyRelease") as? Bool ?? false
+        if settings.shouldTurnOnOpenAtLogin(isRelease: isRelease, bundlePath: Bundle.main.bundlePath) {
+            try? SMAppService.mainApp.register()
+        }
 
         permission.request()
         syncPermission()

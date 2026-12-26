@@ -3,6 +3,7 @@
 # SIGN_IDENTITY: name or hash of a code-signing identity. Default: Developer ID Application if you
 # have one, then Apple Development, then an ad-hoc signature (macOS then asks for the permission
 # again after every rebuild).
+# RELEASE=1: marks a release build, which turns on Open at Login the first time it runs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -28,12 +29,16 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleExecutable</key><string>TelexKey</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>0.1.1</string>
+  <key>CFBundleVersion</key><string>2</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
+
+if [ "${RELEASE:-0}" = 1 ]; then
+  /usr/libexec/PlistBuddy -c 'Add :TelexKeyRelease bool true' "$APP/Contents/Info.plist"
+fi
 
 # Notarization needs a secure timestamp; an ad-hoc signature cannot have one.
 TIMESTAMP=--timestamp

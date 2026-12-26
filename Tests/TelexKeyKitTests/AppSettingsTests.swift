@@ -22,4 +22,18 @@ final class AppSettingsTests: XCTestCase {
         reloaded.vietnamese = false
         XCTAssertFalse(reloaded.isEnabled(for: nil))
     }
+
+    func testOpenAtLoginTurnsOnOnceForInstalledReleases() {
+        let suite = "TelexKeyLoginTests"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let installed = "/Applications/TelexKey.app"
+        let settings = AppSettings(defaults: defaults)
+        XCTAssertFalse(settings.shouldTurnOnOpenAtLogin(isRelease: false, bundlePath: installed))
+        XCTAssertFalse(settings.shouldTurnOnOpenAtLogin(isRelease: true, bundlePath: "/Volumes/TelexKey/TelexKey.app"))
+        XCTAssertTrue(settings.shouldTurnOnOpenAtLogin(isRelease: true, bundlePath: installed))
+        XCTAssertFalse(AppSettings(defaults: defaults).shouldTurnOnOpenAtLogin(isRelease: true, bundlePath: installed))
+    }
 }

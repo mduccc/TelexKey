@@ -16,7 +16,7 @@ A macOS menu bar app for typing Vietnamese with Telex. Requires macOS 14 or late
 ## Install
 
 1. Download the DMG from [Releases](https://github.com/mduccc/TelexKey/releases/latest) and drag TelexKey to Applications.
-2. Open TelexKey and grant the permission described below.
+2. Open TelexKey and grant the permission described below. It opens at login by default; you can turn that off in Settings.
 
 Grant the permission under System Settings → Privacy & Security. The section is called **System & App Protection Override** on macOS 27.3 and later (choose *Override System Protections*; *Choose Apps* is not enough), **Device Control and Data Access** on macOS 27.0 to 27.2, and **Accessibility** on earlier versions. The menu bar then shows `VI` or `EN`.
 
