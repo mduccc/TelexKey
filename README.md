@@ -9,6 +9,8 @@ A macOS menu bar app for typing Vietnamese with Telex. Requires macOS 14 or late
 - `⌥Z` switches between Vietnamese and English; you can also turn it off per app
 - Works in ⌘Space search, where inline suggestions often break typing
 
+<img src="Resources/settings.png" width="460" alt="TelexKey settings: Vietnamese typing, switch shortcut, English word restore, tone placement and per-app exclusions">
+
 ## Install
 
 1. Download the DMG from [Releases](https://github.com/mduccc/TelexKey/releases/latest) and drag TelexKey to Applications.
