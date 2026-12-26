@@ -36,7 +36,7 @@ public final class FocusInspector {
 
     private enum Field { case ordinary, addressBar, systemSearch }
 
-    private static let log = Logger(subsystem: "app.telexkey.TelexKey", category: "search")
+    private static let log = Logger(subsystem: "com.latenightcoders.TelexKey", category: "search")
 
     private var cached: Field?
 
